@@ -31,6 +31,7 @@ import edu.yeditepe.acm431.taskmanager.data.Task
 import edu.yeditepe.acm431.taskmanager.ui.theme.TaskManagerTheme
 import edu.yeditepe.acm431.taskmanager.viewmodel.TaskUiState
 import edu.yeditepe.acm431.taskmanager.viewmodel.TaskViewModel
+import kotlinx.coroutines.flow.callbackFlow
 
 @Composable
 fun TaskScreen(viewModel: TaskViewModel) {
@@ -86,6 +87,9 @@ fun TaskScreenContent(
                     onClick = {
                         // TODO Q2-1: Trim and validate taskTitle.
                         // If it is not blank, call onAddTask(...) and clear the field.
+                        if (taskTitle.isNotBlank()){
+                            onAddTask("...");
+                        }
                     }
                 ) {
                     Text("Add")
@@ -97,17 +101,32 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                    Text(CircularProgressIndicator());
                 }
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    Text("There are no tasks")
                 }
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
                     // Reuse TaskItem for every row.
+                    LazyColumn {
+                        items(
+                            items = TaskItem() { },
+                            key = { article -> article.id }
+                        ) { article ->
+                            ListItem(
+                                headlineContent = { Text(uiState.tasks) }
+                            )
+                        }
+                    }
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
+                    callbackFlow {
+                        onTaskCompletionChange(task.id, newCompletionValue)
+                    }
                 }
             }
         }

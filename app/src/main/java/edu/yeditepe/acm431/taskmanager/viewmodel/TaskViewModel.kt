@@ -38,6 +38,10 @@ class TaskViewModel : ViewModel() {
     fun addTask(title: String) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
+        var coroutine= viewModelScope.coroutineContext
+        coroutine {
+            repository.addTask(title)
+        }
     }
 
     /**
