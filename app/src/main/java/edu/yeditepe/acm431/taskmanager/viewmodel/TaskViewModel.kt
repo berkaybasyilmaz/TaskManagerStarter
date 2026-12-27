@@ -6,6 +6,7 @@ import edu.yeditepe.acm431.taskmanager.data.TaskRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.forEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.newCoroutineContext
@@ -27,9 +28,11 @@ class TaskViewModel : ViewModel() {
     private fun observeTasks() {
         viewModelScope.launch {
             // TODO Q4-2: Collect repository.observeTasks().
+            Collection(repository.observeTasks().forEach {  })
             // For each emitted list, update _uiState.tasks and set isLoading = false.
             // The UI should receive every subsequent repository update.
             _uiState.update { current -> current.copy(isLoading = false) }
+
         }
     }
 
