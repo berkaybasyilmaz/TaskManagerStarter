@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.newCoroutineContext
 
 class TaskViewModel : ViewModel() {
 
@@ -38,8 +39,7 @@ class TaskViewModel : ViewModel() {
     fun addTask(title: String) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
-        var coroutine= viewModelScope.coroutineContext
-        coroutine {
+        viewModelScope.launch {
             repository.addTask(title)
         }
     }
@@ -50,5 +50,9 @@ class TaskViewModel : ViewModel() {
     fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-4: Launch a coroutine in viewModelScope.
         // Call repository.updateTaskCompletion(taskId, isCompleted).
+            viewModelScope.launch {
+                repository.updateTaskCompletion(taskId, isCompleted)
+            }
+
     }
 }
